@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfterSales Pilot — Tester Feedback</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Calibri, sans-serif; background: #F4F8F5; color: #1A1A1A; min-height: 100vh; }
+  .header { background: #1A4731; color: white; padding: 24px 28px; }
+  .header h1 { font-size: 22px; font-weight: 700; }
+  .header p  { font-size: 13px; color: #A8D5B5; margin-top: 4px; }
+  .form-container { max-width: 780px; margin: 28px auto; padding: 0 20px 60px; }
+  .intro-box { background: #EBF5EE; border-left: 4px solid #3A7D5A; padding: 14px 18px; border-radius: 6px; font-size: 13px; color: #1A4731; margin-bottom: 28px; }
+  .section { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); padding: 24px 28px; margin-bottom: 20px; }
+  .section-title { font-size: 15px; font-weight: 700; color: #1A4731; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+  .section-title .num { background: #1A4731; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .field-group { margin-bottom: 18px; }
+  .field-group:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #2D2D2D; margin-bottom: 6px; }
+  .sublabel { font-size: 11.5px; color: #666; font-weight: 400; margin-bottom: 6px; }
+  input[type="text"], select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #D1D5DB; border-radius: 7px; font-size: 13px; font-family: inherit; color: #1A1A1A; background: #FAFAFA; transition: border-color 0.2s; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #3A7D5A; background: white; }
+  textarea { resize: vertical; min-height: 80px; }
+  .radio-group, .check-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .radio-option, .check-option { display: flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1.5px solid #D1D5DB; border-radius: 20px; cursor: pointer; font-size: 13px; transition: all 0.15s; background: #FAFAFA; }
+  .radio-option:hover, .check-option:hover { border-color: #3A7D5A; background: #F0F9F4; }
+  .radio-option input, .check-option input { accent-color: #1A4731; }
+  .rating-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rating-btn { width: 42px; height: 42px; border: 1.5px solid #D1D5DB; border-radius: 8px; background: #FAFAFA; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.15s; color: #444; }
+  .rating-btn:hover  { border-color: #3A7D5A; background: #F0F9F4; color: #1A4731; }
+  .rating-btn.selected { background: #1A4731; border-color: #1A4731; color: white; }
+  .rating-labels { display: flex; justify-content: space-between; font-size: 11px; color: #888; margin-top: 4px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:580px) { .form-row { grid-template-columns: 1fr; } }
+  .issue-block { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #E8EEE9; }
+  .issue-block:last-child { border-bottom: none; }
+  .add-issue-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: #F0F9F4; border: 1.5px solid #3A7D5A; border-radius: 7px; font-size: 13px; color: #1A4731; cursor: pointer; font-weight: 600; margin-top: 8px; }
+  .add-issue-btn:hover { background: #E0F5EA; }
+  .submit-btn { display: block; width: 100%; padding: 14px; background: #1A4731; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 24px; font-family: inherit; transition: background 0.2s; }
+  .submit-btn:hover:not(:disabled) { background: #2E6645; }
+  .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+  .success-box { display: none; background: #D1FAE5; border: 2px solid #059669; border-radius: 10px; padding: 24px; text-align: center; margin-top: 24px; }
+  .success-box h3 { color: #065F46; font-size: 18px; margin-bottom: 8px; }
+  .success-box p  { color: #047857; font-size: 14px; line-height: 1.5; }
+  .error-box { display: none; background: #FEE2E2; border: 2px solid #DC2626; border-radius: 10px; padding: 16px; text-align: center; margin-top: 16px; font-size: 13px; color: #991B1B; }
+  .required-star { color: #B91C1C; }
+  .char-count { font-size: 11px; color: #999; text-align: right; margin-top: 3px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>AfterSales Pilot — Tester Feedback Form</h1>
+  <p>Fill this after each test case. 3–5 minutes. Your feedback shapes the final system.</p>
+</div>
+
+<div class="form-container">
+  <div class="intro-box"><b>Instructions:</b> One form per case tested. Be honest — small issues matter. Describe exactly what you saw. All responses go directly to Shoaib.</div>
+
+  <div class="section">
+    <div class="section-title"><span class="num">1</span>Tester Information</div>
+    <div class="form-row">
+      <div class="field-group"><label>Your Name <span class="required-star">*</span></label><input type="text" id="tester_name" placeholder="Full name"></div>
+      <div class="field-group"><label>Your Role <span class="required-star">*</span></label>
+        <select id="tester_role"><option value="">— Select —</option><option>CATI Agent</option><option>Field Agent</option><option>Warehouse / Hub Staff</option><option>Team Manager</option><option>Internal QA / Testing</option></select></div>
+      <div class="field-group"><label>Hub / Location</label><input type="text" id="tester_hub" placeholder="e.g. Accra Hub, Kumasi"></div>
+      <div class="field-group"><label>Date of Testing <span class="required-star">*</span></label><input type="text" id="test_date" placeholder="e.g. 27 Jun 2026"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="num">2</span>Case You Tested</div>
+    <div class="form-row">
+      <div class="field-group"><label>Ticket ID (if generated)</label><input type="text" id="ticket_id" placeholder="e.g. T-15/1518/…"></div>
+      <div class="field-group"><label>Product Type <span class="required-star">*</span></label>
+        <select id="product_type"><option value="">— Select —</option><option>ICS (Improved Cook Stove)</option><option>EPC (Electric Pressure Cooker)</option><option>WPS (Water Purifier / Filter)</option></select></div>
+      <div class="field-group"><label>Case Type <span class="required-star">*</span></label>
+        <select id="case_type"><option value="">— Select —</option><option>Warranty complaint</option><option>Technical support (non-warranty)</option><option>General enquiry / feedback</option></select></div>
+      <div class="field-group"><label>Channel Used <span class="required-star">*</span></label>
+        <select id="channel"><option value="">— Select —</option><option>Doorstep (agent at household)</option><option>Telephonic (inbound call)</option><option>Social / Online (outgoing call)</option></select></div>
+    </div>
+    <div class="field-group" style="margin-top:4px"><label>Which forms did you complete?</label>
+      <div class="check-group">
+        <label class="check-option"><input type="checkbox" name="forms_tested" value="Form 1"> Form 1</label>
+        <label class="check-option"><input type="checkbox" name="forms_tested" value="Form 2"> Form 2</label>
+        <label class="check-option"><input type="checkbox" name="forms_tested" value="Form 3"> Form 3</label>
+        <label class="check-option"><input type="checkbox" name="forms_tested" value="Form 3A"> Form 3A</label>
+        <label class="check-option"><input type="checkbox" name="forms_tested" value="Form 4"> Form 4</label>
+        <label class="check-option"><input type="checkbox" name="forms_tested" value="Form 5"> Form 5</label>
+        <label class="check-option"><input type="checkbox" name="forms_tested" value="Form 6"> Form 6</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="num">3</span>Overall Experience Ratings</div>
+    <div class="field-group">
+      <label>How easy was the overall flow? <span class="required-star">*</span></label>
+      <div class="sublabel">1 = Very confusing &nbsp; 5 = Perfectly clear</div>
+      <div class="rating-row" id="ease_rating">
+        <button type="button" class="rating-btn" onclick="selectRating('ease_rating',1)">1</button>
+        <button type="button" class="rating-btn" onclick="selectRating('ease_rating',2)">2</button>
+        <button type="button" class="rating-btn" onclick="selectRating('ease_rating',3)">3</button>
+        <button type="button" class="rating-btn" onclick="selectRating('ease_rating',4)">4</button>
+        <button type="button" class="rating-btn" onclick="selectRating('ease_rating',5)">5</button>
+      </div>
+      <div class="rating-labels"><span>Very confusing</span><span>Perfectly clear</span></div>
+    </div>
+    <div class="field-group" style="margin-top:18px">
+      <label>Did the forms route correctly between steps? <span class="required-star">*</span></label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="routing_correct" value="Yes, routing was correct"> Yes, all correct</label>
+        <label class="radio-option"><input type="radio" name="routing_correct" value="Mostly correct, minor issue"> Mostly correct</label>
+        <label class="radio-option"><input type="radio" name="routing_correct" value="Routing failed or case got stuck"> Routing failed / stuck</label>
+        <label class="radio-option"><input type="radio" name="routing_correct" value="Did not test full flow"> Didn't test full flow</label>
+      </div>
+    </div>
+    <div class="field-group" style="margin-top:18px">
+      <label>Were the pre-filled fields (EU name, serial, address) accurate?</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="prefill_acc" value="All accurate"> All accurate</label>
+        <label class="radio-option"><input type="radio" name="prefill_acc" value="Some missing or wrong"> Some missing / wrong</label>
+        <label class="radio-option"><input type="radio" name="prefill_acc" value="Most were blank or wrong"> Most blank / wrong</label>
+        <label class="radio-option"><input type="radio" name="prefill_acc" value="N/A"> N/A</label>
+      </div>
+    </div>
+    <div class="field-group" style="margin-top:18px">
+      <label>Time to complete all forms for this case</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="time_taken" value="<5 min"> &lt;5 min</label>
+        <label class="radio-option"><input type="radio" name="time_taken" value="5-10 min"> 5–10 min</label>
+        <label class="radio-option"><input type="radio" name="time_taken" value="10-20 min"> 10–20 min</label>
+        <label class="radio-option"><input type="radio" name="time_taken" value=">20 min"> &gt;20 min</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="num">4</span>Issues or Bugs Found</div>
+    <p style="font-size:12.5px;color:#555;margin-bottom:16px;">Include form number, what you expected, and what actually happened.</p>
+    <div id="issues_container">
+      <div class="issue-block">
+        <div class="form-row" style="margin-bottom:10px">
+          <div class="field-group"><label>Form where issue occurred</label>
+            <select class="issue-form"><option value="">— Form —</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 3A</option><option>Form 4</option><option>Form 5</option><option>Form 6</option><option>Between forms (routing)</option><option>App / Device</option></select></div>
+          <div class="field-group"><label>Severity</label>
+            <select class="issue-severity"><option value="">— Severity —</option><option>Blocker — couldn't proceed</option><option>Major — completed but wrong</option><option>Minor — small annoyance</option></select></div>
+        </div>
+        <div class="field-group"><label>Describe the issue</label><textarea class="issue-desc" placeholder="What happened? What did you expect?"></textarea></div>
+      </div>
+    </div>
+    <button type="button" class="add-issue-btn" onclick="addIssue()">+ Add another issue</button>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="num">5</span>Specific Checks</div>
+    <div class="field-group">
+      <label>Did the damage choice list show only options for the correct product type?</label>
+      <div class="sublabel">If product = EPC, you should only see EPC damage options</div>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="damage_filter" value="Yes, correct options only"> Yes — correct only</label>
+        <label class="radio-option"><input type="radio" name="damage_filter" value="No, mixed options appeared"> No — mixed options</label>
+        <label class="radio-option"><input type="radio" name="damage_filter" value="Not tested"> Not tested</label>
+      </div>
+    </div>
+    <div class="field-group" style="margin-top:16px">
+      <label>For telephonic / online cases — did the form correctly route to Form 2?</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="f2_route" value="Yes"> Yes</label>
+        <label class="radio-option"><input type="radio" name="f2_route" value="No"> No</label>
+        <label class="radio-option"><input type="radio" name="f2_route" value="Not tested"> Not tested</label>
+      </div>
+    </div>
+    <div class="field-group" style="margin-top:16px">
+      <label>Did the case appear correctly in the Google Sheet / sr_master after submission?</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="master_update" value="Yes, data correct"> Yes, all correct</label>
+        <label class="radio-option"><input type="radio" name="master_update" value="Yes but some fields blank"> Yes, some fields blank</label>
+        <label class="radio-option"><input type="radio" name="master_update" value="Data incorrect"> Data was wrong</label>
+        <label class="radio-option"><input type="radio" name="master_update" value="Not checked"> Didn't check</label>
+      </div>
+    </div>
+    <div class="field-group" style="margin-top:16px">
+      <label>For repair cases (no replacement) — did Form 4 route to Form 6 (closure)?</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="repair_route" value="Yes"> Yes, went to Form 6</label>
+        <label class="radio-option"><input type="radio" name="repair_route" value="No - got stuck"> No, got stuck in Form 4</label>
+        <label class="radio-option"><input type="radio" name="repair_route" value="Not tested"> Not tested</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="num">6</span>Open Feedback</div>
+    <div class="field-group"><label>What worked well? What should we keep exactly as is?</label><textarea id="what_worked" oninput="updateCount('what_worked','count_ww',300)" placeholder="e.g. 'The auto-fill of EU name and address saved a lot of time'"></textarea><div class="char-count" id="count_ww">0 / 300</div></div>
+    <div class="field-group"><label>What was confusing or needs to change before go-live?</label><textarea id="what_change" oninput="updateCount('what_change','count_wc',300)" placeholder="e.g. 'The warranty question needs a simpler label'"></textarea><div class="char-count" id="count_wc">0 / 300</div></div>
+    <div class="field-group"><label>Any questions about the process or forms?</label><textarea id="questions" placeholder="Anything unclear — we'll address it in the next daily review"></textarea></div>
+    <div class="field-group" style="margin-top:16px">
+      <label>Overall, how ready do you feel to use this with real customers?</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="readiness" value="Ready now"> Ready now</label>
+        <label class="radio-option"><input type="radio" name="readiness" value="Ready after small fixes"> Ready after small fixes</label>
+        <label class="radio-option"><input type="radio" name="readiness" value="Need more training first"> Need more training</label>
+        <label class="radio-option"><input type="radio" name="readiness" value="Major issues need fixing first"> Major fixes needed first</label>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="submit-btn" id="submit_btn" onclick="submitForm()">Submit Feedback</button>
+  <div class="error-box" id="error_box"></div>
+  <div class="success-box" id="success_box">
+    <h3>Feedback Submitted</h3>
+    <p>Thank you — your response is recorded in the sheet.<br>Shoaib will review it in today's daily check-in.<br><br>
+    <a href="" onclick="location.reload();return false;" style="color:#065F46;font-weight:600;">Submit another case</a></p>
+  </div>
+</div>
+
+<script>
+// ── Apps Script endpoint ───────────────────────────────────────────────────────
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbydGcmWBNFFTaWJZi8hL6qyRwNHf0zuikJTawwIEhM76qFyPgLQwMYvHMyyfmSw6uAp/exec';
+
+function selectRating(groupId, val) {
+  var group = document.getElementById(groupId);
+  group.querySelectorAll('.rating-btn').forEach(function(btn, i) {
+    btn.classList.toggle('selected', i + 1 === val);
+  });
+  group.dataset.value = val;
+}
+
+function addIssue() {
+  var container = document.getElementById('issues_container');
+  var div = document.createElement('div');
+  div.className = 'issue-block';
+  div.innerHTML =
+    '<div class="form-row" style="margin-bottom:10px">' +
+      '<div class="field-group"><label>Form where issue occurred</label>' +
+        '<select class="issue-form"><option value="">— Form —</option>' +
+        '<option>Form 1</option><option>Form 2</option><option>Form 3</option>' +
+        '<option>Form 3A</option><option>Form 4</option><option>Form 5</option><option>Form 6</option>' +
+        '<option>Between forms (routing)</option><option>App / Device</option></select></div>' +
+      '<div class="field-group"><label>Severity</label>' +
+        '<select class="issue-severity"><option value="">— Severity —</option>' +
+        '<option>Blocker — could not proceed</option>' +
+        '<option>Major — completed but wrong</option>' +
+        '<option>Minor — small annoyance</option></select></div>' +
+    '</div>' +
+    '<div class="field-group"><label>Describe the issue</label>' +
+      '<textarea class="issue-desc" placeholder="Describe the issue"></textarea></div>';
+  container.appendChild(div);
+}
+
+function updateCount(fieldId, countId, max) {
+  document.getElementById(countId).textContent =
+    document.getElementById(fieldId).value.length + ' / ' + max;
+}
+
+function collectIssues() {
+  var issues = [];
+  document.querySelectorAll('.issue-block').forEach(function(block) {
+    var form = block.querySelector('.issue-form').value;
+    var sev  = block.querySelector('.issue-severity').value;
+    var desc = block.querySelector('.issue-desc').value.trim();
+    if (form || desc) issues.push({ form: form, severity: sev, description: desc });
+  });
+  return issues;
+}
+
+function submitForm() {
+  var name     = document.getElementById('tester_name').value.trim();
+  var role     = document.getElementById('tester_role').value;
+  var date     = document.getElementById('test_date').value.trim();
+  var caseType = document.getElementById('case_type').value;
+  var product  = document.getElementById('product_type').value;
+  var channel  = document.getElementById('channel').value;
+
+  if (!name || !role || !date || !caseType || !product || !channel) {
+    showError('Please fill in all required fields (marked with *).'); return;
+  }
+
+  var btn = document.getElementById('submit_btn');
+  btn.disabled = true; btn.textContent = 'Submitting...'; hideError();
+
+  var data = {
+    timestamp: new Date().toISOString(),
+    tester_name: name, tester_role: role,
+    tester_hub: document.getElementById('tester_hub').value,
+    test_date: date, ticket_id: document.getElementById('ticket_id').value,
+    product_type: product, case_type: caseType, channel: channel,
+    forms_tested: Array.from(document.querySelectorAll('input[name="forms_tested"]:checked')).map(function(c){return c.value;}).join(', '),
+    ease_rating:      document.getElementById('ease_rating').dataset.value || '',
+    routing_correct:  (document.querySelector('input[name="routing_correct"]:checked')  ||{}).value||'',
+    prefill_accuracy: (document.querySelector('input[name="prefill_acc"]:checked')       ||{}).value||'',
+    time_taken:       (document.querySelector('input[name="time_taken"]:checked')        ||{}).value||'',
+    damage_filter_ok: (document.querySelector('input[name="damage_filter"]:checked')     ||{}).value||'',
+    f2_routing_ok:    (document.querySelector('input[name="f2_route"]:checked')          ||{}).value||'',
+    master_update:    (document.querySelector('input[name="master_update"]:checked')     ||{}).value||'',
+    repair_routing:   (document.querySelector('input[name="repair_route"]:checked')      ||{}).value||'',
+    what_worked:  document.getElementById('what_worked').value,
+    what_change:  document.getElementById('what_change').value,
+    questions:    document.getElementById('questions').value,
+    readiness:    (document.querySelector('input[name="readiness"]:checked')||{}).value||'',
+    issues: collectIssues()
+  };
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(data)
+  })
+  .then(function() {
+    document.getElementById('success_box').style.display = 'block';
+    document.getElementById('success_box').scrollIntoView({ behavior: 'smooth' });
+    btn.textContent = 'Submitted';
+    btn.style.background = '#059669';
+  })
+  .catch(function(err) {
+    showError('Could not submit. Check your connection and try again. (' + err.message + ')');
+    btn.disabled = false;
+    btn.textContent = 'Submit Feedback';
+  });
+}
+
+function showError(msg) {
+  var b = document.getElementById('error_box');
+  b.textContent = msg; b.style.display = 'block';
+  b.scrollIntoView({ behavior: 'smooth' });
+}
+function hideError() { document.getElementById('error_box').style.display = 'none'; }
+</script>
+</body>
+</html>
